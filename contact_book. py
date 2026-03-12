@@ -1,0 +1,63 @@
+contact = {}
+
+def showfuntion():
+    print("\nname \t contact")
+    for key in contact:
+        print("{} \t {}".format(key, contact.get(key)))
+
+while True:
+    
+    choice = input("""
+    1. add new contact 
+    2. search the contact 
+    3. display the contact 
+    4. edit the contact 
+    5. delete the contact 
+    6. exit 
+    Please write number 1-6: """).strip().lower()
+
+    if choice == "1":
+        name = input("add your contact name: ").strip()
+        phone = input("add your phone number: ").strip()
+        contact[name] = phone
+        print("contact save successfully!")
+
+    elif choice == "2":
+        search_name = input("search the contact: ").strip()
+        if search_name in contact:
+            print(f"contact name is {search_name}, number is {contact[search_name]}")
+        else:
+            print("not found the contact")
+
+    elif choice == "3":
+        if not contact:
+            print("contact book is empty")
+        else:
+            showfuntion()
+
+    elif choice == "4":
+        edit_contact = input("edit your contact: ").strip()
+        if edit_contact in contact:
+            new_phone = input("change your number: ").strip()
+            contact[edit_contact] = new_phone
+            print("contact update successfully")
+        else:
+            print("name is not found")
+
+    elif choice == "5":
+        del_contact = input("which contact do you want to delete: ").strip()
+        if del_contact in contact:
+            confirm = input("Sure [yes/no]: ").strip().lower()
+            if confirm == "yes":
+                contact.pop(del_contact)
+                print("contact deleted")
+        else:
+            print("not found in contact")
+
+    elif choice == "6":
+        print("Exiting...")
+        break
+    
+    else:
+        print("Please enter a valid number (1-6)")
+      
